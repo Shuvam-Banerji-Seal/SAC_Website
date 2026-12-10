@@ -130,3 +130,85 @@
     height: min(26rem, 60vh);
   }
 }
+
+/* General Secretaries roster — index cards like the five-bodies links above, with a 4:5
+   portrait. Static markup (not the archive-driven .person cards, whose styles live in
+   club.css and are not loaded here). */
+.gs-roster {
+  display: grid;
+  gap: 1.1rem 0.9rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  list-style: none;
+  margin: 1.25rem 0 2rem;
+  padding: 0;
+}
+.gs-card {
+  background: var(--paper-soft);
+  border: 1px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--paper-edge);
+  display: flex;
+  flex-direction: column;
+}
+.gs-card__photo {
+  aspect-ratio: 4 / 5;
+  background: var(--paper-deep);
+  border-bottom: 1px solid var(--ink);
+  display: block;
+  height: auto;
+  object-fit: cover;
+  object-position: center 22%;
+  width: 100%;
+}
+/* No usable portrait yet: initials on the paper, so the card keeps its shape */
+.gs-card__photo--none {
+  align-items: center;
+  color: var(--ink-muted);
+  display: flex;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  justify-content: center;
+  letter-spacing: 0.08em;
+}
+.gs-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.75rem 0.8rem;
+}
+.gs-card__post {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  margin: 0;
+  text-transform: uppercase;
+}
+.prose .gs-card__name {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.15;
+  margin: 0;
+  text-transform: none;
+}
+.gs-card__contact {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  gap: 0.15rem;
+  margin: auto 0 0;
+  padding-top: 0.4rem;
+}
+/* long institute addresses must wrap inside a narrow card */
+.gs-card__contact a {
+  overflow-wrap: anywhere;
+}
+/* 44px targets on touch screens */
+@media (pointer: coarse), (max-width: 640px) {
+  .gs-card__contact a {
+    align-items: center;
+    display: flex;
+    min-height: 2.75rem;
+  }
+}
